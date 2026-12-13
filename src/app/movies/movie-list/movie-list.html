@@ -1,11 +1,8 @@
-<div class="shadow p-4 rounded bg-white">
-  <h2 class="fw-bold">Film</h2>
-  <hr />
-  <div class="movie-container">
-    @for (movie of movieList(); track movie.id) {
-      <app-movie-item [movie]="movie" (deleteEvent)="deleteMovie(movie.id)" />
-    } @empty {
-      <p>No movies found</p>
-    }
-  </div>
+<h2>Film</h2>
+<div class="movie-container">
+  @for (movie of movieList(); track movie.id) {
+    <app-movie-item [movie]="movie" (deleteEvent)="deleteMovie(movie.id)" />
+  } @empty {
+    <p>No movies found</p>
+  }
 </div>
