@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, OnDestroy, OnInit, signal, WritableSignal } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { Channel } from '../../models/channel';
 import { Movie } from '../../models/movie';
 import { MovieApi } from '../movie-api';
 import { MovieItem } from '../movie-item/movie-item';
@@ -13,11 +14,26 @@ import { MovieItem } from '../movie-item/movie-item';
 })
 export class MovieList implements OnInit, OnDestroy {
   movieList: WritableSignal<Movie[]> = signal([]);
+  channelList: WritableSignal<Channel[]> = signal([]);
   private api: MovieApi = inject(MovieApi);
   private subscription: Subscription = new Subscription();
 
   ngOnInit(): void {
+    this.loadChannels();
     this.loadMovies();
+  }
+
+  loadChannels(): void {
+    this.subscription.add(
+      this.api.getChannelList().subscribe({
+        next: (channels: Channel[]) => {
+          this.channelList.set(channels);
+        },
+        error: (err: HttpErrorResponse) => {
+          console.error(`Cannot load channels: ${err.status} - ${err.message}`);
+        },
+      }),
+    );
   }
 
   loadMovies(): void {
