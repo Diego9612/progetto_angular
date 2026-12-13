@@ -1,0 +1,10 @@
+<div class="card h-100">
+  <div class="card-body">
+    <h3 class="card-title h5">{{ movie().title }}</h3>
+    @if (movie().subtitle) {
+      <h4 class="card-subtitle h6 mb-2 text-muted">{{ movie().subtitle }}</h4>
+    }
+    <p class="card-text small mb-1"><strong>Director:</strong> {{ movie().director }}</p>
+    <p class="card-text text-break">{{ movie().description }}</p>
+  </div>
+</div>
