@@ -1,4 +1,5 @@
 <h2>Film</h2>
+<app-movie-modal [channelList]="channelList()" (addMovieEvent)="createMovie($event)" />
 <div class="movie-container">
   @for (movie of movieList(); track movie.id) {
     <app-movie-item [movie]="movie" (deleteEvent)="deleteMovie(movie.id)" />

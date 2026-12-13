@@ -5,10 +5,11 @@ import { Channel } from '../../models/channel';
 import { Movie } from '../../models/movie';
 import { MovieApi } from '../movie-api';
 import { MovieItem } from '../movie-item/movie-item';
+import { MovieModal } from '../movie-modal/movie-modal';
 
 @Component({
   selector: 'app-movie-list',
-  imports: [MovieItem],
+  imports: [MovieItem, MovieModal],
   templateUrl: './movie-list.html',
   styleUrl: './movie-list.css',
 })
@@ -44,6 +45,19 @@ export class MovieList implements OnInit, OnDestroy {
         },
         error: (err: HttpErrorResponse) => {
           console.error(`Cannot connect to API: ${err.status} - ${err.message}`);
+        },
+      }),
+    );
+  }
+
+  createMovie(movie: Movie): void {
+    this.subscription.add(
+      this.api.createMovie(movie).subscribe({
+        complete: () => {
+          this.loadMovies();
+        },
+        error: (err: HttpErrorResponse) => {
+          console.error(`Cannot create movie: ${err.status} - ${err.message}`);
         },
       }),
     );
